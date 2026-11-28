@@ -26,6 +26,9 @@ export function getSupabase() {
   if (!client) {
     client = createClient<Database>(url, key, {
       auth: { persistSession: false },
+      global: {
+        fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+      },
     });
   }
   return client;
