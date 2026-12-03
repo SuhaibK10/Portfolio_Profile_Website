@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -68,7 +69,9 @@ export default function RootLayout({
             <AmbientPlayer className="fixed bottom-5 right-5 z-50" />
 
             {/* z 50   visitor counter — fixed bottom-left */}
-            <VisitorCounter />
+            <Suspense fallback={null}>
+              <VisitorCounter />
+            </Suspense>
 
             <div id="main-content">
               {children}
