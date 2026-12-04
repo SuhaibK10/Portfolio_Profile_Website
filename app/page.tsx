@@ -24,7 +24,7 @@ export default function Home() {
       <FeaturedWork />
       <Research />
       <Competitions />
-      {/* <LeetCode /> temporarily hidden */}
+      <LeetCode />
       <GitHub />
       <Skills />
       <Exploring />
